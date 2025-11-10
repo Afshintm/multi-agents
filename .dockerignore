@@ -1,0 +1,100 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+.installed.cfg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# Poetry
+# poetry.lock - NEEDED for Docker build, don't ignore it
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# Documentation
+*.md
+docs/
+README.md
+QUICKSTART.md
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+Jenkinsfile
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+temp/
+
+# Output directories (will be mounted as volumes)
+output/
+data/output/
+
+# LocalStack data
+localstack-data/
+
+# Build artifacts
+docker-build.log
+
+# Makefile
+Makefile
+
+# Test files
+tests/
+pytest.ini
+
+# Other
+.env
+.env.*
+*.bak
+*.swp
+*.tmp
