@@ -1,0 +1,287 @@
+{
+    "title": "All Custom Type Fields Form",
+    "category": {
+        "title": "Employee Forms"
+    },
+    "code": "All Custom Type Fields Form",
+    "description": "\u003Cp\u003EAll Custom Type Fields Form\u003C\/p\u003E",
+    "unique_assignment": false,
+    "recompletion": 1,
+    "secure": false,
+    "due": {
+        "enabled": false,
+        "offset": 0,
+        "modifier": 1
+    },
+    "expiry": {
+        "enabled": false,
+        "offset": 0,
+        "modifier": 1,
+        "user_specified": false
+    },
+    "notifications": [],
+    "form_template": {
+        "title": "All Custom Type Fields Form",
+        "description": "\u003Cp\u003EAll Custom Type Fields Form\u003C\/p\u003E",
+        "prefab_form_id": null,
+        "sections": [
+            {
+                "title": "Section 1",
+                "sort_order": 1,
+                "fields": [
+                    {
+                        "sort_order": 1,
+                        "name": "Label",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003ELabel\u003C\/p\u003E",
+                        "help_tip": "Label",
+                        "info": "Label",
+                        "label": "Label",
+                        "read_only": false,
+                        "required": false,
+                        "type": "label",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 2,
+                        "name": "Address",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EAddress\u003C\/p\u003E",
+                        "help_tip": "Address",
+                        "info": "Address",
+                        "label": "Address",
+                        "read_only": false,
+                        "required": false,
+                        "type": "address",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 3,
+                        "name": "Multi-select list (Checkboxes)",
+                        "settings": [],
+                        "help_text": "\u003Cp\u003EMulti-select list (Checkboxes)\u003C\/p\u003E",
+                        "help_tip": "Multi-select list (Checkboxes)",
+                        "info": "Multi-select list (Checkboxes)",
+                        "label": "Multi-select list (Checkboxes)",
+                        "read_only": false,
+                        "required": false,
+                        "type": "checkbox",
+                        "options": [
+                            {
+                                "value": "Option 1",
+                                "data": null,
+                                "sort_order": 0,
+                                "sub_field": ""
+                            },
+                            {
+                                "value": "Option 2",
+                                "data": null,
+                                "sort_order": 1,
+                                "sub_field": ""
+                            }
+                        ]
+                    },
+                    {
+                        "sort_order": 4,
+                        "name": "Date",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EDate\u003C\/p\u003E",
+                        "help_tip": "Date",
+                        "info": "Date",
+                        "label": "Date",
+                        "read_only": false,
+                        "required": false,
+                        "type": "date",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 5,
+                        "name": "Downloadable File",
+                        "settings": {
+                            "file": 848,
+                            "file_name": "Downloadable File"
+                        },
+                        "help_text": "\u003Cp\u003EDownloadable File\u003C\/p\u003E",
+                        "help_tip": "Downloadable File",
+                        "info": "Downloadable File",
+                        "label": "Downloadable File",
+                        "read_only": false,
+                        "required": false,
+                        "type": "link",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 6,
+                        "name": "Email Address",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EEmail Address\u003C\/p\u003E",
+                        "help_tip": "Email Address",
+                        "info": "Email Address",
+                        "label": "Email Address",
+                        "read_only": false,
+                        "required": false,
+                        "type": "email",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 7,
+                        "name": "Expiry Date",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EExpiry Date\u003C\/p\u003E",
+                        "help_tip": "Expiry Date",
+                        "info": "Expiry Date",
+                        "label": "Expiry Date",
+                        "read_only": false,
+                        "required": false,
+                        "type": "expiry_date",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 8,
+                        "name": "Likert",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003ELikert\u003C\/p\u003E",
+                        "help_tip": "Likert",
+                        "info": "Likert",
+                        "label": "Likert",
+                        "read_only": false,
+                        "required": false,
+                        "type": "likert",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 9,
+                        "name": "Menu (drop-down)",
+                        "settings": [],
+                        "help_text": "\u003Cp\u003EMenu (drop-down)\u003C\/p\u003E",
+                        "help_tip": "Menu (drop-down)",
+                        "info": "Menu (drop-down)",
+                        "label": "Menu (drop-down)",
+                        "read_only": false,
+                        "required": false,
+                        "type": "menu",
+                        "options": [
+                            {
+                                "value": "Option 1",
+                                "data": null,
+                                "sort_order": 0,
+                                "sub_field": ""
+                            },
+                            {
+                                "value": "Option 2",
+                                "data": null,
+                                "sort_order": 1,
+                                "sub_field": ""
+                            }
+                        ]
+                    },
+                    {
+                        "sort_order": 10,
+                        "name": "Name",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EName\u003C\/p\u003E",
+                        "help_tip": "Name",
+                        "info": "Name",
+                        "label": "Name",
+                        "read_only": false,
+                        "required": false,
+                        "type": "name",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 11,
+                        "name": "Numeric",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003ENumeric\u003C\/p\u003E",
+                        "help_tip": "Numeric",
+                        "info": "Numeric",
+                        "label": "Numeric",
+                        "read_only": false,
+                        "required": false,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 12,
+                        "name": "Single-select list (Radio Button",
+                        "settings": [],
+                        "help_text": "\u003Cp\u003ESingle-select list (Radio Buttons)\u003C\/p\u003E",
+                        "help_tip": "Single-select list (Radio Buttons)",
+                        "info": "Single-select list (Radio Buttons)",
+                        "label": "Single-select list (Radio Buttons)",
+                        "read_only": false,
+                        "required": false,
+                        "type": "radio",
+                        "options": [
+                            {
+                                "value": "Option 1",
+                                "data": null,
+                                "sort_order": 0,
+                                "sub_field": ""
+                            },
+                            {
+                                "value": "Option 2",
+                                "data": null,
+                                "sort_order": 1,
+                                "sub_field": ""
+                            }
+                        ]
+                    },
+                    {
+                        "sort_order": 13,
+                        "name": "Single Line Text",
+                        "settings": {
+                            "max_length": 255
+                        },
+                        "help_text": "\u003Cp\u003ESingle Line Text\u003C\/p\u003E",
+                        "help_tip": "Single Line Text",
+                        "info": "Single Line Text",
+                        "label": "Single Line Text",
+                        "read_only": false,
+                        "required": false,
+                        "type": "single_text",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 14,
+                        "name": "Text Area",
+                        "settings": null,
+                        "help_text": "\u003Cp\u003EText Area\u003C\/p\u003E",
+                        "help_tip": "Text Area",
+                        "info": "Text Area",
+                        "label": "Text Area",
+                        "read_only": false,
+                        "required": false,
+                        "type": "textArea",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 15,
+                        "name": "Upload File",
+                        "settings": {
+                            "file_format": [
+                                "image",
+                                "pdf",
+                                "document",
+                                "text",
+                                "spreadsheet",
+                                "powerpoint"
+                            ]
+                        },
+                        "help_text": "\u003Cp\u003EUpload File\u003C\/p\u003E",
+                        "help_tip": "Upload File",
+                        "info": "Upload File",
+                        "label": "Upload File",
+                        "read_only": false,
+                        "required": false,
+                        "type": "file",
+                        "options": []
+                    }
+                ]
+            }
+        ],
+        "category": {
+            "title": "Employee Forms"
+        }
+    }
+}

@@ -1,0 +1,149 @@
+{
+    "title": "Bank Account Details",
+    "category": {
+        "title": "Financials"
+    },
+    "code": null,
+    "description": "\u003Cp\u003E\u003Cspan style=\u0022line-height: 20.8px;\u0022\u003EBank Account details for the new staff member\u003C\/span\u003E\u003C\/p\u003E",
+    "unique_assignment": false,
+    "recompletion": 1,
+    "secure": true,
+    "due": {
+        "enabled": true,
+        "offset": 7,
+        "modifier": 1
+    },
+    "expiry": {
+        "enabled": false,
+        "offset": 0,
+        "modifier": 1,
+        "user_specified": false
+    },
+    "notifications": [
+        {
+            "title": "Document Approved",
+            "description": "An email sent to the user to advise them that their document has been approved.",
+            "visibility": 2,
+            "triggerId": "Document.DocumentApprovedTrigger",
+            "config": [],
+            "due_date": "now",
+            "channels": [
+                {
+                    "body": "\u003Cp\u003EDear @PLACEHOLDER_RECIPIENT_FIRSTNAME@,\u003C\/p\u003E\r\n\r\n\u003Cp\u003EThe @PLACEHOLDER_DOCUMENT_TITLE@ document has been approved.\u003C\/p\u003E\r\n\r\n\u003Cp\u003EIf the approver provided comments they were:\u003C\/p\u003E\r\n\r\n\u003Cp\u003E@PLACEHOLDER_DOCUMENT_APPROVED_COMMENT@\u003C\/p\u003E\r\n\r\n\u003Cp\u003ETo access the document, please click the link below\u003C\/p\u003E\r\n\r\n\u003Cp\u003E@PLACEHOLDER_DOCUMENT_LINK@\u003C\/p\u003E\r\n\r\n\u003Cp\u003EIf you have received this email in error or require further assistance, please contact your System Administrator at @_SYSTEM_PLACEHOLDER_COMPANY_EMAIL@\u0026nbsp;\u003C\/p\u003E",
+                    "subject": "@_SYSTEM_PLACEHOLDER_COMPANY_SYSTEM_NAME@ - @PLACEHOLDER_DOCUMENT_TITLE@ - Approved",
+                    "channel_id": "email",
+                    "recipients": {
+                        "to": {
+                            "user": []
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "form_template": {
+        "title": "Bank Account Details",
+        "description": "\u003Cp\u003EBank Account details for the new staff member\u003C\/p\u003E",
+        "prefab_form_id": null,
+        "sections": [
+            {
+                "title": "Bank Account Details",
+                "sort_order": 1,
+                "fields": [
+                    {
+                        "sort_order": 1,
+                        "name": null,
+                        "settings": {
+                            "max_length": 255
+                        },
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": "\u003Cp\u003EName of your banking institution\u003C\/p\u003E",
+                        "label": "Bank Name",
+                        "read_only": false,
+                        "required": true,
+                        "type": "single_text",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 2,
+                        "name": null,
+                        "settings": {
+                            "max_length": 255
+                        },
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Bank Branch",
+                        "read_only": false,
+                        "required": true,
+                        "type": "single_text",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 3,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Account Name",
+                        "read_only": false,
+                        "required": true,
+                        "type": "name",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 4,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "BSB Number",
+                        "read_only": false,
+                        "required": true,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 5,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Account Number",
+                        "read_only": false,
+                        "required": true,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 6,
+                        "name": null,
+                        "settings": [],
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": "\u003Cp\u003E\u003Cspan style=\u0022font-family: arial, helvetica, sans-serif; font-size: 14px; line-height: 20px;\u0022\u003EI acknowledge that if the bank account details I have provided are incorrect it may result in non-payment until I have provided the correct bank account details.\u003C\/span\u003E\u003C\/p\u003E",
+                        "label": "Acknowledgement",
+                        "read_only": false,
+                        "required": true,
+                        "type": "checkbox",
+                        "options": [
+                            {
+                                "value": "I verify that the above information is correct",
+                                "data": null,
+                                "sort_order": 0,
+                                "sub_field": ""
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "category": {
+            "title": "Financials"
+        }
+    }
+}

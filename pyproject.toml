@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "abcd-mlops-forms"
+version = "0.1.0"
+description = ""
+authors = ["you <you@example.com>"]
+readme = "README.MD"
+packages = [{ include = "packages" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+boto3 = "*"
+python-dotenv = "*"
+jsonschema = "*"
+docx2pdf = "^0.1.8"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=services --cov=packages/common --cov-report=xml:coverage.xml --cov-report=term-missing --cov-fail-under=0"
+
+[tool.coverage.run]
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+    "*/downloaded/*",
+    "*/node_modules/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.14,<0.15.0)",
+    "pytest (>=7.0.0,<8.0.0)",
+    "pytest-cov (>=6.0.0,<7.0.0)",
+]

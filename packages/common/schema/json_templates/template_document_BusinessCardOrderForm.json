@@ -1,0 +1,218 @@
+{
+    "title": "Business Card Order Form",
+    "category": {
+        "title": "Onboarding Form"
+    },
+    "code": null,
+    "description": null,
+    "unique_assignment": false,
+    "recompletion": 1,
+    "secure": false,
+    "due": {
+        "enabled": true,
+        "offset": 7,
+        "modifier": 1
+    },
+    "expiry": {
+        "enabled": false,
+        "offset": 0,
+        "modifier": 1,
+        "user_specified": false
+    },
+    "notifications": [
+        {
+            "title": "Shared Form",
+            "description": "When a form is completed and shared with a user.",
+            "visibility": 2,
+            "triggerId": "Document.DocumentSharedTrigger",
+            "config": [],
+            "due_date": "now",
+            "channels": [
+                {
+                    "body": "\u003Cp\u003EDear @PLACEHOLDER_RECIPIENT_FIRSTNAME@,\u003C\/p\u003E\n\n\u003Cp\u003EA form has been shared with you.\u003C\/p\u003E\n\n\u003Cp\u003EThe details of the shared form are below:\u003C\/p\u003E\n\n\u003Cul\u003E\n\t\u003Cli\u003E\u003Cstrong\u003ETitle\u003C\/strong\u003E: @PLACEHOLDER_DOCUMENT_TITLE@\u0026nbsp;\u003C\/li\u003E\n\t\u003Cli\u003E\n\t\u003Cp\u003E\u003Cstrong\u003EDescription\u003C\/strong\u003E: @PLACEHOLDER_DOCUMENT_DESCRIPTION@\u003C\/p\u003E\n\t\u003C\/li\u003E\n\t\u003Cli\u003E\n\t\u003Cp\u003E\u003Cstrong\u003EAssignee\u003C\/strong\u003E: @PLACEHOLDER_DOCUMENT_ASSIGNEE_FIRSTNAME@ @PLACEHOLDER_DOCUMENT_ASSIGNEE_LASTNAME@\u003C\/p\u003E\n\t\u003C\/li\u003E\n\u003C\/ul\u003E\n\n\u003Cp\u003ETo view this form click the link below.\u003C\/p\u003E\n\n\u003Cp\u003E@PLACEHOLDER_DOCUMENT_LINK@\u003C\/p\u003E\n\n\u003Cp\u003EIf you have received this email in error or require further assistance, please contact your System Administrator at @_SYSTEM_PLACEHOLDER_COMPANY_EMAIL@\u0026nbsp;\u003C\/p\u003E",
+                    "subject": "Form shared with you",
+                    "channel_id": "email",
+                    "recipients": {
+                        "to": {
+                            "sharedWithUsers": []
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "form_template": {
+        "title": "Business Card Order Form",
+        "description": null,
+        "prefab_form_id": null,
+        "sections": [
+            {
+                "title": "Business Card Order Form",
+                "sort_order": 1,
+                "fields": [
+                    {
+                        "sort_order": 1,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "To place an order, fill details below then save this for your records. Orders will be processed on Friday of each week, requests need to be received by COB Thursday.",
+                        "read_only": false,
+                        "required": false,
+                        "type": "label",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 2,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Name on Card",
+                        "read_only": false,
+                        "required": true,
+                        "type": "name",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 3,
+                        "name": null,
+                        "settings": {
+                            "max_length": 255
+                        },
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Position Title",
+                        "read_only": false,
+                        "required": true,
+                        "type": "single_text",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 4,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Address",
+                        "read_only": false,
+                        "required": true,
+                        "type": "address",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 5,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Phone No",
+                        "read_only": false,
+                        "required": true,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 6,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Fax No",
+                        "read_only": false,
+                        "required": false,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 7,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Mobile",
+                        "read_only": false,
+                        "required": false,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 8,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "After Hours No",
+                        "read_only": false,
+                        "required": false,
+                        "type": "number",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 9,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Email",
+                        "read_only": false,
+                        "required": true,
+                        "type": "email",
+                        "options": []
+                    },
+                    {
+                        "sort_order": 10,
+                        "name": null,
+                        "settings": [],
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": "Please tick an amount",
+                        "label": "Quantity",
+                        "read_only": false,
+                        "required": true,
+                        "type": "radio",
+                        "options": [
+                            {
+                                "value": "250",
+                                "data": null,
+                                "sort_order": 0,
+                                "sub_field": ""
+                            },
+                            {
+                                "value": "500",
+                                "data": null,
+                                "sort_order": 1,
+                                "sub_field": ""
+                            }
+                        ]
+                    },
+                    {
+                        "sort_order": 11,
+                        "name": null,
+                        "settings": null,
+                        "help_text": "",
+                        "help_tip": "",
+                        "info": null,
+                        "label": "Commencement Date",
+                        "read_only": false,
+                        "required": true,
+                        "type": "date",
+                        "options": []
+                    }
+                ]
+            }
+        ],
+        "category": {
+            "title": "Onboarding Form"
+        }
+    }
+}

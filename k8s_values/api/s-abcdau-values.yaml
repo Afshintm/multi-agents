@@ -1,0 +1,116 @@
+
+fullnameOverride: mlops-forms-api
+
+image:
+  repository: sand-acc-no.dkr.ecr.ap-southeast-2.amazonaws.com/mlops-forms-api
+  pullPolicy: Always
+  tag: ""
+
+serviceAccount:
+  create: true
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::staging-acc-no:role/s-mlops-customer-forms-api-apse2-k8s-iam-role
+
+podAnnotations:
+  karpenter.sh/do-not-disrupt: "true"
+  instrumentation.opentelemetry.io/inject-python: opentelemetry/otlp-instrumentation
+  resource.opentelemetry.io/service.name: "mlops-forms-api"
+  resource.opentelemetry.io/service.environment: "staging - apse2"
+
+nodeSelector:
+  karpenter.sh/capacity-type: "on-demand"
+
+labels:
+  environment: "staging"
+  application: "mlops-forms-api"
+  region: "apse2"
+  team: "mlops"
+
+readinessProbe:
+  tcpSocket:
+    port: 8000
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  periodSeconds: 30
+  successThreshold: 1
+  timeoutSeconds: 10
+
+livenessProbe:
+  tcpSocket:
+    port: 8000
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 5
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: 2000m
+    memory: 2Gi
+
+# PodDisruptionBudget (abcd-base-api expects pdb.minAvailable or pdb.maxUnavailable)
+pdb:
+  minAvailable: "50%"
+
+# Disable HPA if using fixed replicas, or configure
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+
+httpRoute:
+  enabled: true
+  hostnames:
+    - s-mlops-forms-api-apse2.abcddev.com
+  parentRefs:
+    - name: kong-shared-platform
+      namespace: kong-system
+  routes:
+    - name: main
+      rules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /
+      annotations:
+        konghq.com/preserve-host: "true"
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations:
+    konghq.com/connect-timeout: "60000"
+    konghq.com/read-timeout: "600000"
+    konghq.com/write-timeout: "600000"
+    konghq.com/upstream-policy: "sticky-session-policy"
+
+container:
+  port: 8000
+
+env:
+  - name: AWS_REGION
+    value: ap-southeast-2
+  - name: AWS_DEFAULT_REGION
+    value: ap-southeast-2
+  - name: UPLOAD_BUCKET
+    value: abcd-s-mlops-customer-forms
+  - name: JOBS_QUEUE_URL
+    value: "https://sqs.ap-southeast-2.amazonaws.com/staging-acc-no/s-mlops-customer-forms-jobs-queue"
+  - name: JOBS_TABLE_NAME
+    value: "s-mlops-customer-forms-jobs-status-db"
+  # Bedrock model configuration
+  - name: FORM_GENERATOR_AGENT_BEDROCK_INFERENCE_PROFILE_ID
+    value: "au.anthropic.claude-sonnet-4-5-20250929-v1:0"
+  - name: VALIDATION_AGENT_BEDROCK_INFERENCE_PROFILE_ID
+    value: "au.anthropic.claude-haiku-4-5-20251001-v1:0"
+  - name: PYTHONUNBUFFERED
+    value: "1"
+  - name: PYTHONDONTWRITEBYTECODE
+    value: "1"
+  - name: LOG_LEVEL
+    value: "INFO"

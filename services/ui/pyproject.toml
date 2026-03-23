@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "abcd-mlops-forms-ui"
+version = "0.1.0"
+description = "A simple streamlite app for uploading file and rendring forms"
+authors = ["None"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+abcd-mlops-forms-common = { path = "../../packages", develop = true }
+python = ">=3.12,<4.0"
+streamlit = "^1.50.0"
+tornado = ">=6.5.5,<7"
+pillow = ">=12.1.1"
+requests = ">=2.32.5,<3.0.0"
+PyJWT = "^2.12.0"
+
+[tool.ruff.lint]
+# Ignore E402 (module level import not at top of file) for files that need sys.path setup
+per-file-ignores = { "agents/*/src/agent/*.py" = ["E402"], "sqs_worker.py" = ["E402"], "run_pipeline.py" = ["E402"], "tests/unit/test_json_fixtures.py" = ["E402"] }
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

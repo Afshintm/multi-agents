@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "form_generator_agent": "./graph.py:graph"
+  },
+  "env": {
+    "LANGCHAIN_TRACING_V2": "false",
+    "LANGCHAIN_API_KEY": ""
+  }
+}

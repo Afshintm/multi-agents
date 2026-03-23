@@ -1,0 +1,152 @@
+
+Services/UI
+Services/Api
+Services/Worker including the langchain agent 
+
+
+Data model/paths
+S3 keys
+customerId/userId/jobId/original/
+customerId/userId/jobId/textract/raw/page-.json
+customerId/userId/jobId/textract/normalized.json
+customerId/userId/jobId/images/page{n}img{k}.png (+ bbox metadata in DynamoDB)
+customerId/userId/jobId/output/template.json
+
+DynamoDB Job item
+jobId (PK), customerId, userId, status, createdAt, updatedAt
+input: s3://, mime, hash
+artifacts: normalizedS3, images: [{uri, page, bbox}], templateS3
+errors array; ttl optional
+
+
+Tasks: 
+Api:
+ AWS sso/ Auth Identify Auth and based on IC user/CustomerId
+ Setup AWS Auth and how the api/deployment gets access to s3, sqs, dynamodb
+ Setup Dynamodb and SQS access
+ Api Endpoints:
+
+  Get pre-resigned-upload-s3-url
+
+  Get pre-signed-download-s3-url 
+
+
+  Post job/start
+   Body:
+   { 
+     parent_job_id
+     original_form_s3_uri
+     last_generated_json_s3_uri
+     user_prompt
+   }
+ This endpoint will create JobState tables DynamoDb and insert following record with 
+ {
+  job_Id:PK, 
+  user_id,
+  customer_id
+  parent_job_id
+  status: initialized|inProgress|failed|completed, 
+  timestamps, 
+  error_reason,
+  job_type: new|refinement
+ }
+
+ 
+  Creates and publish 
+  sqs message 
+  {
+     jobId,
+     parentJobId
+     userId,
+     customerId,
+     original_form_s3_uri,
+     last_generated_json_s3_uri
+     user_prompt
+  }
+
+   for KEDA autoscaler to kick start the  worker-agent
+  
+
+Get Job/status.  Returns Job status: (Initialized, Processing, Completed, Failed)
+
+
+Worker/Agent:
+  If the jobType is new job:
+    Images-extraction:
+      Identify the type of the input form whether its a word template, doc, image or pdf
+      Extract the images from the pdf or word documents and save upload it in s3 based on the s3/jobId/images and form that is being processed
+    Textract Call:
+      Present the form to AWS textract and get the normalized elements and boxes etc. Upload the normalized json to s3/JobId/Textract
+  If the jobType is refinement:
+    No need to do image extraction and textract part as they exist in the parent_job_id folder
+    set these variables
+      textract_json_s3_uri
+      original_form_s3_uri
+      images_folder_s3_uri
+      last_generated_json_s3_uri
+      user_prompt
+
+  Bedrock-LLM call- Json Generation:
+    Build prompt template to include 
+    jobId
+    parent_job_id  
+    Provide the Output Json Schema as part of the prompt and few shot examples. Ask the LLM to generate the Json
+    Upload the Json to S3 and notify the backend
+    Update the JobStatus record with Job.Status = Completed -- Streamlit UI and Backend api are keep polling. 
+
+Streamlit UI:
+
+ IC User upload the form
+  Get pre-signed-s3-upload-url from Backend api 
+  Upload the form using the pre-signed-s3-upload-url
+  Call the Backend Post api/job/start and gets the JobId
+  Start calling Backend api Get api/job/status by the time you get Job. Status == Completed/Failed 
+  If Job is Completed
+   Call Backend api Get pre-signed-s3-download-url for the JobId
+   Download the generated json and render it 
+   Get the user approval or comments for changes
+   In case of user's comment for improvement 
+    Post a new jobId with the previous_job_id as the parent_job_id user prompt or we can add a new status in job called
+      original_form_s3_uri
+      last_generated_json_s3_uri
+      user_prompt
+
+  
+
+Use a new JobId for each refinement, linked to the original job.
+Why:
+Audit/versioning: clean lineage, rollback, and approval history
+Concurrency: multiple refinements can run safely
+Caching: you can skip Textract if the form didn’t change
+Simpler worker logic and retries
+How:
+Request: POST /jobs with parent_job_id (original), refs to:
+original_form_s3_uri
+last_generated_json_s3_uri
+user_prompt
+Worker:
+If original form unchanged, reuse original Textract normalized JSON (don’t re-run)
+Prompt Bedrock with {original_form S3, normalized JSON S3, last JSON, user_prompt}
+Write new JSON to s3://bucket/customer/user/new_job_id/output/template.json
+DynamoDB (Jobs):
+job_id (PK), 
+parent_job_id, 
+customer_id, 
+user_id,
+status, 
+timestamps, 
+error
+artifacts: {original_form_uri, normalized_uri, last_json_uri, output_json_uri}
+type: "initial" | "refinement"
+
+S3 layout:
+s3://bucket/{customer}/{user}/{job_id}/original/...
+s3://bucket/{customer}/{user}/{job_id}/textract/normalized.json
+s3://bucket/{customer}/{user}/{job_id}/output/template.json
+UI:
+On “Improve” → POST /jobs with parent_job_id + prompt
+Poll new job_id status; upon Completed, download/render new JSON
+Keep a simple “versions” list to navigate prior outputs
+
+
+Initial model: FORM_GENERATOR_AGENT_BEDROCK_MODEL_ID=anthropic.claude-3-5-sonnet-20241022-v2:0

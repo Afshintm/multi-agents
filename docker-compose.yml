@@ -1,0 +1,168 @@
+# Local development stack — run: docker compose up
+# UI + API start by default. Add profiles for worker/localstack:
+#   docker compose --profile worker --profile local up
+#
+# NOTE (macOS): Long-running AWS API calls (Bedrock with large prompts) may
+# hang under Docker Desktop's bridge networking. If you hit timeouts, use
+# native mode instead: make dev-api && make dev-ui
+
+x-aws-volumes: &aws-volumes
+  - ~/.aws:/home/appuser/.aws:ro
+
+x-common: &common
+  dns:
+    - 8.8.8.8
+    - 8.8.4.4
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  api:
+    <<: *common
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: ${PROJECT_NAME:-abcd-mlops-forms}-api:${VERSION:-latest}
+    container_name: abcd-api
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    volumes: *aws-volumes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ui:
+    <<: *common
+    build:
+      context: .
+      dockerfile: services/ui/Dockerfile
+    image: ${PROJECT_NAME:-abcd-mlops-forms}-ui:${VERSION:-latest}
+    container_name: abcd-ui
+    depends_on:
+      api:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_BASE_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    volumes: *aws-volumes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Hot-reload variants — docker compose --profile dev up
+  api-dev:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: ${PROJECT_NAME:-abcd-mlops-forms}-api:dev
+    container_name: abcd-api-dev
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api/src:/app/services/api/src
+      - ./packages/common:/app/packages/common:ro
+      - ~/.aws:/home/appuser/.aws:ro
+    entrypoint: ["uvicorn", "src.fast_backend:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "src"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    profiles:
+      - dev
+
+  ui-dev:
+    build:
+      context: .
+      dockerfile: services/ui/Dockerfile
+    image: ${PROJECT_NAME:-abcd-mlops-forms}-ui:dev
+    container_name: abcd-ui-dev
+    depends_on:
+      api-dev:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_BASE_URL=http://api-dev:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./services/ui/src:/app/services/ui/src
+      - ./packages/common:/app/packages/common:ro
+      - ~/.aws:/home/appuser/.aws:ro
+    entrypoint: ["streamlit", "run", "src/streamlit_app.py",
+      "--server.port=8501", "--server.address=0.0.0.0",
+      "--server.enableXsrfProtection=false", "--server.enableCORS=false",
+      "--server.maxUploadSize=200", "--server.runOnSave=true"]
+    profiles:
+      - dev
+
+  worker:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    image: ${PROJECT_NAME:-abcd-mlops-forms}-worker:${VERSION:-latest}
+    container_name: abcd-worker
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ~/.aws:/home/appuser/.aws:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    profiles:
+      - worker
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: abcd-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs,s3
+      - DEBUG=1
+    volumes:
+      - localstack-data:/tmp/localstack
+    profiles:
+      - local
+
+volumes:
+  localstack-data:

@@ -1,0 +1,127 @@
+{
+  "title": "{{FORM_TITLE}}",
+  "category": {
+    "title": "{{CATEGORY_NAME}}"
+  },
+  "code": null,
+  "description": "<p>{{HTML_DESCRIPTION}}</p>",
+  "unique_assignment": false,
+  "recompletion": 1,
+  "secure": false,
+  "due": {
+    "enabled": false,
+    "offset": 0,
+    "modifier": 1
+  },
+  "expiry": {
+    "enabled": false,
+    "offset": 0,
+    "modifier": 1,
+    "user_specified": false
+  },
+  "notifications": [
+    {
+      "title": "Document Awaiting Approval",
+      "description": "Notify approver that action is required.",
+      "visibility": 2,
+      "triggerId": "Document.DocumentSubmittedTrigger",
+      "config": [],
+      "due_date": "now",
+      "channels": [
+        {
+          "channel_id": "email",
+          "subject": "Approval Required: {{FORM_TITLE}}",
+          "body": "<p>Hi @PLACEHOLDER_RECIPIENT_FIRSTNAME@, approval is required.</p>",
+          "recipients": {
+            "to": {
+              "Approver": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "form_template": {
+    "title": "{{FORM_TITLE}}",
+    "description": null,
+    "prefab_form_id": null,
+    "sections": [
+      {
+        "title": "{{SECTION_TITLE}}",
+        "sort_order": 1,
+        "fields": [
+          {
+            "sort_order": 1,
+            "label": "{{QUESTION_TEXT}}",
+            "type": "single_text",
+            "required": true,
+            "read_only": false,
+            "info": "{{SUB_LABEL_OR_HINT}}",
+            "help_text": "",
+            "help_tip": "",
+            "name": null,
+            "settings": {
+              "max_length": 255
+            },
+            "options": []
+          },
+          {
+            "sort_order": 2,
+            "label": "{{QUESTION_TEXT}}",
+            "type": "menu",
+            "required": true,
+            "read_only": false,
+            "info": null,
+            "help_text": "",
+            "help_tip": "",
+            "name": null,
+            "settings": [],
+            "options": [
+              {
+                "value": "{{OPTION_1}}",
+                "data": null,
+                "sort_order": 0,
+                "sub_field": ""
+              },
+              {
+                "value": "{{OPTION_2}}",
+                "data": null,
+                "sort_order": 1,
+                "sub_field": ""
+              }
+            ]
+          },
+          {
+            "sort_order": 3,
+            "label": "Please upload your document",
+            "type": "file",
+            "required": true,
+            "read_only": false,
+            "info": null,
+            "help_text": "",
+            "help_tip": "",
+            "name": null,
+            "settings": {
+              "file_format": [
+                "image",
+                "pdf",
+                "document"
+              ]
+            },
+            "options": []
+          },
+          {
+            "sort_order": 4,
+            "label": "{{INSTRUCTION_TEXT}}",
+            "type": "label",
+            "required": false,
+            "read_only": false,
+            "info": "{{ADDITIONAL_INFO}}",
+            "settings": null,
+            "options": []
+          }
+        ]
+      }
+    ]
+  }
+}

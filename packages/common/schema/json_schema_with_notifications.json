@@ -1,0 +1,262 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "DocumentFormExtraction",
+    "type": "object",
+    "required": ["title", "category", "description", "form_template"],
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Title of the document or form"
+      },
+      "category": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "High-level category such as Onboarding Form, Licenses, Insurance, Financials"
+          }
+        }
+      },
+      "code": {
+        "type": ["string", "null"]
+      },
+      "description": {
+        "type": ["string", "null"],
+        "description": "Introductory or explanatory text from the document"
+      },
+      "unique_assignment": {
+        "type": "boolean",
+        "default": false
+      },
+      "recompletion": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "secure": {
+        "type": "boolean"
+      },
+      "due": {
+        "type": "object",
+        "required": ["enabled", "offset", "modifier"],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "modifier": {
+            "type": "integer"
+          }
+        }
+      },
+      "expiry": {
+          "type": "object",
+          "required": ["enabled", "offset", "modifier", "user_specified"],
+          "properties": {
+            "enabled": {
+                "type": "boolean"
+            },
+            "offset": {
+                "type": "integer"
+            },
+            "modifier": {
+                "type": "integer"
+            },
+            "user_specified": {
+                "type": "boolean"
+            }
+          }
+      },
+      "notifications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "visibility", "triggerId", "due_date", "channels"],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "visibility": {
+              "type": "integer"
+            },
+            "triggerId": {
+              "type": "string"
+            },
+            "config": {
+              "type": "array"
+            },
+            "due_date": {
+              "type": "string"
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["channel_id", "subject", "body", "recipients"],
+                "properties": {
+                  "channel_id": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "recipients": {
+                    "type": "object",
+                    "required": ["to"],
+                    "properties": {
+                      "to": {
+                        "type": "object",
+                        "required": ["Approver"],
+                        "properties": {
+                          "Approver": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "form_template": {
+        "type": "object",
+        "required": ["title", "sections"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": ["string", "null"]
+          },
+          "prefab_form_id": {
+            "type": ["string", "null"]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "sort_order", "fields"],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "sort_order": {
+                  "type": "integer"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "sort_order",
+                      "label",
+                      "read_only",
+                      "required",
+                      "type",
+                      "options"
+                    ],
+                    "properties": {
+                      "sort_order": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": ["string", "null"]
+                      },
+                      "label": {
+                        "type": "string",
+                        "description": "The visible label or question text"
+                      },
+                      "info": {
+                        "type": ["string", "null"],
+                        "description": "Informational or instructional text"
+                      },
+                      "help_text": {
+                        "type": "string"
+                      },
+                      "help_tip": {
+                        "type": "string"
+                      },
+                      "settings": {
+                        "type": ["object", "null"],
+                        "additionalProperties": true
+                      },
+                      "read_only": {
+                        "type": "boolean"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "single_text",
+                          "textArea",
+                          "number",
+                          "email",
+                          "name",
+                          "address",
+                          "radio",
+                          "checkbox",
+                          "file",
+                          "label",
+                          "link",
+                          "date",
+                          "expiry_date",
+                          "menu"
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["value", "sort_order"],
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            },
+                            "data": {
+                              "type": ["object", "null"]
+                            },
+                            "sort_order": {
+                              "type": "integer"
+                            },
+                            "sub_field": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "category": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  

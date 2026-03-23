@@ -1,0 +1,70 @@
+fullnameOverride: mlops-forms-worker
+
+image:
+  repository: sand-acc-no.dkr.ecr.ap-southeast-2.amazonaws.com/mlops-forms-worker
+  pullPolicy: Always
+  tag: ""
+
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::sand-acc-no:role/p-mlops-customer-forms-worker-apse2-k8s-iam-role
+
+podAnnotations:
+  karpenter.sh/do-not-disrupt: "true"
+
+nodeSelector:
+  karpenter.sh/capacity-type: "on-demand"
+
+labels:
+  environment: "production"
+  application: "mlops-forms-worker"
+  region: "apse2"
+  team: "mlops"
+
+# Use scaledDeployment - long-running pods that poll SQS (matches our worker design)
+autoscaling:
+  enabled: true
+  type: scaledJob
+  scaleOnInFlight: "false"
+  pollingInterval: 30
+  maxReplicaCount: 5
+  minReplicaCount: 0
+  queueScaleLength: 1
+  parallelism: 1
+  completions: 1
+  queueUrl: "https://sqs.ap-southeast-2.amazonaws.com/sand-acc-no/p-mlops-customer-forms-jobs-queue"
+  queueRegion: ap-southeast-2
+  cooldownPeriod: 300
+  desiredReplicas: 0
+  livenessProbe: {}
+  readinessProbe: {}
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+
+env:
+  - name: AWS_REGION
+    value: ap-southeast-2
+  - name: AWS_DEFAULT_REGION
+    value: ap-southeast-2
+  - name: SQS_QUEUE_URL
+    value: "https://sqs.ap-southeast-2.amazonaws.com/sand-acc-no/p-mlops-customer-forms-jobs-queue"
+  # S3 Configuration
+  - name: S3_BUCKET
+    value: "abcd-p-mlops-customer-forms"
+  # DynamoDB Configuration
+  - name: DYNAMODB_TABLE_NAME
+    value: "p-mlops-customer-forms-jobs-status-db"
+  # Bedrock model configuration
+  - name: FORM_GENERATOR_AGENT_BEDROCK_INFERENCE_PROFILE_ID
+    value: "au.anthropic.claude-sonnet-4-5-20250929-v1:0"
+  - name: VALIDATION_AGENT_BEDROCK_INFERENCE_PROFILE_ID
+    value: "au.anthropic.claude-haiku-4-5-20251001-v1:0"
+  - name: PYTHONUNBUFFERED
+    value: "1"
+  - name: LOG_LEVEL
+    value: "INFO"
